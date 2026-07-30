@@ -1,5 +1,5 @@
 // Service Worker - Daily Hub PWA
-const CACHE_NAME = 'daily-hub-v1';
+const CACHE_NAME = 'daily-hub-v3';
 const ASSETS = [
   './',
   './index.html',
