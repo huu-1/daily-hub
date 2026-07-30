@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
-<meta name="theme-color" content="#3b82f6">
+<meta name="theme-color" content="#ec4899">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Daily Hub">
@@ -14,9 +14,10 @@
 <title>个人工作台 · Daily Hub</title>
 <style>
 :root{
-  --blue:#3b82f6;--green:#10b981;--purple:#8b5cf6;--pink:#ec4899;--red:#ef4444;
-  --bg:#f0f2f5;--card:#fff;--text:#1f2937;--text2:#6b7280;--border:#e5e7eb;
-  --radius:14px;--shadow:0 1px 3px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.04);
+  --blue:#ec4899;--green:#10b981;--purple:#8b5cf6;--pink:#ec4899;--red:#ef4444;
+  --bg:#fdf2f8;--card:#fff;--text:#831843;--text2:#9d174d;--border:#fbcfe8;
+  --accent:#f472b6;--accent2:#e879f9;
+  --radius:14px;--shadow:0 1px 3px rgba(236,72,153,.08),0 4px 16px rgba(236,72,153,.06);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh;padding-bottom:70px}
@@ -26,7 +27,7 @@ a{color:inherit;text-decoration:none}
 header{background:var(--card);border-bottom:1px solid var(--border);padding:14px 24px;position:sticky;top:0;z-index:100;box-shadow:0 1px 0 rgba(0,0,0,.03)}
 .header-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .logo{font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px}
-.logo span{background:linear-gradient(135deg,var(--blue),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.logo span{background:linear-gradient(135deg,#f472b6,#e879f9);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .date-display{font-size:13px;color:var(--text2);margin-left:auto}
 nav{display:flex;gap:6px;background:var(--bg);padding:4px;border-radius:10px}
 nav button{border:none;background:transparent;padding:8px 18px;border-radius:7px;font-size:14px;font-weight:500;cursor:pointer;color:var(--text2);transition:all .2s}
@@ -47,30 +48,30 @@ main{max-width:1200px;margin:0 auto;padding:24px}
 /* News */
 .news-tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
 .news-tab{padding:6px 14px;border-radius:20px;font-size:13px;font-weight:500;cursor:pointer;background:var(--bg);color:var(--text2);border:1px solid transparent;transition:all .2s}
-.news-tab.active{background:var(--blue);color:#fff}
-.news-tab:hover:not(.active){border-color:var(--blue);color:var(--blue)}
+.news-tab.active{background:var(--pink);color:#fff}
+.news-tab:hover:not(.active){border-color:var(--pink);color:var(--pink)}
 .news-list{list-style:none}
 .news-item{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);transition:padding .2s}
 .news-item:last-child{border-bottom:none}
 .news-item:hover{padding-left:6px}
 .news-rank{flex-shrink:0;width:24px;height:24px;border-radius:6px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--text2)}
-.news-item:nth-child(1) .news-rank{background:#fef3c7;color:#d97706}
-.news-item:nth-child(2) .news-rank{background:#e0e7ff;color:#4f46e5}
-.news-item:nth-child(3) .news-rank{background:#fee2e2;color:#dc2626}
+.news-item:nth-child(1) .news-rank{background:#fce7f3;color:#db2777}
+.news-item:nth-child(2) .news-rank{background:#fbcfe8;color:#be185d}
+.news-item:nth-child(3) .news-rank{background:#f9a8d4;color:#9d174d}
 .news-body{flex:1;min-width:0}
 .news-title{font-size:14px;font-weight:500;line-height:1.5;color:var(--text);display:block}
 .news-title:hover{color:var(--blue)}
 .news-meta{font-size:12px;color:var(--text2);margin-top:4px;display:flex;gap:12px;flex-wrap:wrap}
 .news-tag{padding:1px 7px;border-radius:4px;font-size:11px;font-weight:600}
 .news-refresh{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.refresh-btn{background:var(--blue);color:#fff;border:none;padding:6px 14px;border-radius:8px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:4px}
+.refresh-btn{background:var(--pink);color:#fff;border:none;padding:6px 14px;border-radius:8px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:4px}
 .refresh-btn:hover{opacity:.9}
 .refresh-btn:disabled{opacity:.5;cursor:not-allowed}
 .refresh-info{font-size:12px;color:var(--text2)}
 .news-error{padding:30px;text-align:center;color:var(--text2);font-size:13px}
 .news-error code{background:var(--bg);padding:2px 8px;border-radius:4px;font-size:12px;color:var(--red)}
 .loading{padding:40px;text-align:center;color:var(--text2)}
-.spinner{display:inline-block;width:24px;height:24px;border:3px solid var(--border);border-top-color:var(--blue);border-radius:50%;animation:spin .7s linear infinite;margin-bottom:8px}
+.spinner{display:inline-block;width:24px;height:24px;border:3px solid var(--border);border-top-color:var(--pink);border-radius:50%;animation:spin .7s linear infinite;margin-bottom:8px}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* Exercise */
@@ -102,7 +103,7 @@ main{max-width:1200px;margin:0 auto;padding:24px}
 .history-item .h-del:hover{opacity:1}
 
 /* CET6 */
-.cet6-header{background:linear-gradient(135deg,#8b5cf6,#ec4899);color:#fff;border-radius:var(--radius);padding:24px;margin-bottom:20px}
+.cet6-header{background:linear-gradient(135deg,#ec4899,#e879f9);color:#fff;border-radius:var(--radius);padding:24px;margin-bottom:20px}
 .cet6-header h2{font-size:22px;margin-bottom:4px}
 .cet6-header .sub{font-size:13px;opacity:.85}
 .cet6-progress-bar{height:8px;background:rgba(255,255,255,.25);border-radius:4px;margin-top:14px;overflow:hidden}
@@ -133,8 +134,17 @@ main{max-width:1200px;margin:0 auto;padding:24px}
 .task-input{margin-top:8px}
 .task-input input{padding:6px 10px;border:1px solid var(--border);border-radius:6px;font-size:13px;width:100%}
 .task-input input:focus{outline:none;border-color:var(--purple)}
-.tip-box{background:rgba(139,92,246,.08);border-left:3px solid var(--purple);padding:12px 14px;border-radius:0 8px 8px 0;font-size:13px;color:var(--text)}
-.tip-box strong{color:var(--purple)}
+.tip-box{background:rgba(236,72,153,.08);border-left:3px solid var(--pink);padding:12px 14px;border-radius:0 8px 8px 0;font-size:13px;color:var(--text)}
+.tip-box strong{color:var(--pink)}
+.vocab-list{display:grid;gap:6px}
+.vocab-item{background:rgba(236,72,153,.06);border-radius:10px;padding:10px 12px;cursor:pointer;transition:all .2s;border:1px solid transparent}
+.vocab-item:hover{border-color:var(--accent);background:rgba(236,72,153,.1)}
+.vocab-item.mastered{background:rgba(16,185,129,.1);border-color:var(--green);opacity:.7}
+.vocab-item.mastered .vocab-word strong{text-decoration:line-through;color:var(--green)}
+.vocab-word{font-size:14px}
+.vocab-word strong{color:var(--pink);font-size:15px}
+.vocab-trans{color:var(--text2);font-size:13px}
+.vocab-example{font-size:12px;color:var(--text2);margin-top:3px;font-style:italic}
 .note-box{margin-top:16px}
 .note-box textarea{width:100%;min-height:60px;padding:10px;border:1px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;resize:vertical}
 .note-box textarea:focus{outline:none;border-color:var(--purple)}
@@ -420,6 +430,127 @@ window.CET6_PLAN = {
   getDailyTip: function(dayNum) {
     const tips=['听力精听比泛听更有效，尝试逐句听写。','背单词要结合例句，孤立记忆遗忘率高达80%。','阅读先看题目再读文章，带着问题找答案更快。','翻译注意中英文语序差异，先抓主干再补修饰。','写作多用连接词：however, furthermore, nevertheless。','错题本比题海战术重要10倍，弄懂一题胜做十题。','听力选项先快速扫读，预判可能考查的内容方向。','词汇要多次重复记忆：当天复习+次日复习+第7天再复习。','阅读长难句先找主谓宾，定状补后续分析。','写作开头要亮明观点，结尾要呼应升华。','翻译遇到不会的词，用简单同义表达替代，别留空。','听力数字题注意十几(-teen)和几十(-ty)的发音区别。','阅读推断题答案一定基于原文，切忌主观臆断。','每日学习后花5分钟回顾，记忆留存率提升50%。','睡前背单词效果佳，大脑睡眠中会自动整理记忆。'];
     return tips[(dayNum-1)%tips.length];
+  },
+
+  // 六级核心词汇库（高频词，按天分组，每天10个）
+  vocabList: [
+    // Day 1-10
+    {word:'abandon',trans:'vt.放弃，抛弃',example:'He abandoned his research.'},
+    {word:'absurd',trans:'a.荒谬的',example:'It would be absurd to spend so much money.'},
+    {word:'accelerate',trans:'v.加速',example:'The car accelerated to overtake.'},
+    {word:'accommodate',trans:'v.容纳；适应',example:'The hotel accommodates 500 guests.'},
+    {word:'accomplish',trans:'vt.完成，实现',example:'She accomplished her goal.'},
+    {word:'accumulate',trans:'v.积累',example:'Dust accumulated on the shelf.'},
+    {word:'acknowledge',trans:'vt.承认；答谢',example:'He acknowledged his mistake.'},
+    {word:'acquire',trans:'vt.获得',example:'She acquired fluency in French.'},
+    {word:'adapt',trans:'v.适应；改编',example:'They adapted to the cold climate.'},
+    {word:'adequate',trans:'a.充足的',example:'The supply is adequate for our needs.'},
+    {word:'administer',trans:'v.管理',example:'He administers a large department.'},
+    {word:'advocate',trans:'v.提倡 n.提倡者',example:'She advocates healthy eating.'},
+    {word:'aggressive',trans:'a.侵略性的',example:'An aggressive salesman.'},
+    {word:'allergic',trans:'a.过敏的',example:'He is allergic to pollen.'},
+    {word:'alleviate',trans:'vt.减轻',example:'The drug alleviates pain.'},
+    {word:'ambiguous',trans:'a.模糊的',example:'An ambiguous answer.'},
+    {word:'amend',trans:'v.修改',example:'They amended the constitution.'},
+    {word:'anticipate',trans:'vt.预期',example:'We anticipate a good harvest.'},
+    {word:'apparatus',trans:'n.器械',example:'Laboratory apparatus.'},
+    {word:'arbitrary',trans:'a.任意的',example:'An arbitrary decision.'},
+    {word:'assemble',trans:'v.集合；组装',example:'Workers assemble cars.'},
+    {word:'assess',trans:'vt.评估',example:'They assessed the damage.'},
+    {word:'assign',trans:'vt.分配',example:'The teacher assigned homework.'},
+    {word:'assimilate',trans:'v.吸收；同化',example:'Immigrants assimilated into society.'},
+    {word:'assure',trans:'vt.保证',example:'I assure you it will be done.'},
+    {word:'authentic',trans:'a.真正的',example:'An authentic signature.'},
+    {word:'autonomous',trans:'a.自治的',example:'An autonomous region.'},
+    {word:'aviation',trans:'n.航空',example:'Civil aviation.'},
+    {word:'ban',trans:'v.禁止',example:'Smoking is banned here.'},
+    {word:'barrier',trans:'n.障碍',example:'Language barrier.'},
+    {word:'bewilder',trans:'vt.使迷惑',example:'The question bewildered him.'},
+    {word:'bias',trans:'n.偏见',example:'A bias against women.'},
+    {word:'boost',trans:'v.提升',example:'Boost the economy.'},
+    {word:'breed',trans:'v.繁殖 n.品种',example:'Dogs breed quickly.'},
+    {word:'bureaucracy',trans:'n.官僚主义',example:'Excessive bureaucracy.'},
+    {word:'capable',trans:'a.有能力的',example:'A capable leader.'},
+    {word:'category',trans:'n.类别',example:'Three categories of books.'},
+    {word:'cease',trans:'v.停止',example:'The rain ceased.'},
+    {word:'chronological',trans:'a.按时间顺序的',example:'Chronological order.'},
+    {word:'coincide',trans:'v.巧合',example:'Their views coincide.'},
+    {word:'collaborate',trans:'v.合作',example:'They collaborated on the project.'},
+    {word:'commemorate',trans:'vt.纪念',example:'To commemorate the hero.'},
+    {word:'compact',trans:'a.紧凑的',example:'A compact camera.'},
+    {word:'compatible',trans:'a.兼容的',example:'Compatible software.'},
+    {word:'compensate',trans:'v.补偿',example:'He compensated for the loss.'},
+    {word:'competent',trans:'a.胜任的',example:'A competent teacher.'},
+    {word:'compile',trans:'vt.编纂',example:'Compile a dictionary.'},
+    {word:'comprehensive',trans:'a.综合的',example:'A comprehensive review.'},
+    {word:'compulsory',trans:'a.强制的',example:'Compulsory education.'},
+    {word:'conceive',trans:'v.构想',example:'He conceived a new plan.'},
+    {word:'consensus',trans:'n.共识',example:'Reach a consensus.'},
+    {word:'consequence',trans:'n.后果',example:'Face the consequences.'},
+    {word:'constitute',trans:'vt.构成',example:'Twelve months constitute a year.'},
+    {word:'contemplate',trans:'v.沉思',example:'Contemplate the problem.'},
+    {word:'controversy',trans:'n.争议',example:'A heated controversy.'},
+    {word:'coordinate',trans:'v.协调',example:'Coordinate the activities.'},
+    {word:'correspond',trans:'v.符合；通信',example:'They correspond regularly.'},
+    {word:'crucial',trans:'a.关键的',example:'A crucial moment.'},
+    {word:'curb',trans:'vt.控制',example:'Curb inflation.'},
+    {word:'deceive',trans:'v.欺骗',example:'He was deceived by her.'},
+    {word:'decline',trans:'v.下降；拒绝',example:'Sales declined sharply.'},
+    {word:'deduce',trans:'vt.推断',example:'Deduce a conclusion.'},
+    {word:'delegate',trans:'n.代表 v.委派',example:'A conference delegate.'},
+    {word:'deliberate',trans:'a.故意的',example:'A deliberate lie.'},
+    {word:'demonstrate',trans:'v.证明；示范',example:'Demonstrate the new product.'},
+    {word:'deprive',trans:'vt.剥夺',example:'Deprived of sleep.'},
+    {word:'derive',trans:'v.源于',example:'The word derives from Latin.'},
+    {word:'destiny',trans:'n.命运',example:'Master your destiny.'},
+    {word:'deteriorate',trans:'v.恶化',example:'His health deteriorated.'},
+    {word:'dilemma',trans:'n.困境',example:'Face a dilemma.'},
+    {word:'diminish',trans:'v.减少',example:'His influence diminished.'},
+    {word:'discard',trans:'vt.丢弃',example:'Discard old ideas.'},
+    {word:'discriminate',trans:'v.歧视',example:'Discriminate against minorities.'},
+    {word:'dispose',trans:'v.处理',example:'Dispose of waste properly.'},
+    {word:'dissolve',trans:'v.溶解',example:'Salt dissolves in water.'},
+    {word:'distinct',trans:'a.明显的；不同的',example:'Two distinct groups.'},
+    {word:'distort',trans:'vt.歪曲',example:'Distort the facts.'},
+    {word:'divert',trans:'v.转移',example:'Divert traffic.'},
+    {word:'dominate',trans:'v.支配',example:'The team dominated the match.'},
+    {word:'donate',trans:'v.捐赠',example:'Donate blood.'},
+    {word:'drastic',trans:'a.激烈的',example:'Drastic measures.'},
+    {word:'dwell',trans:'v.居住',example:'Dwell in the city.'},
+    {word:'elaborate',trans:'a.精致的 v.详述',example:'An elaborate plan.'},
+    {word:'eligible',trans:'a.合格的',example:'Eligible for a scholarship.'},
+    {word:'eliminate',trans:'vt.消除',example:'Eliminate poverty.'},
+    {word:'embrace',trans:'v.拥抱；接受',example:'Embrace new technology.'},
+    {word:'endure',trans:'v.忍受',example:'Endure the pain.'},
+    {word:'enhance',trans:'vt.提高',example:'Enhance the quality.'},
+    {word:'enlighten',trans:'vt.启发',example:'Enlighten us on the topic.'},
+    {word:'ensure',trans:'vt.确保',example:'Ensure safety.'},
+    {word:'entitle',trans:'vt.给权利',example:'You are entitled to a refund.'},
+    {word:'episode',trans:'n.一段经历',example:'A dramatic episode.'},
+    {word:'equivalent',trans:'a.相等的',example:'Equivalent to $100.'},
+    {word:'erode',trans:'v.侵蚀',example:'The cliff eroded.'},
+    {word:'essence',trans:'n.本质',example:'The essence of the problem.'},
+    {word:'evaluate',trans:'vt.评价',example:'Evaluate the performance.'},
+    {word:'evolve',trans:'v.进化',example:'Species evolve over time.'},
+    {word:'exaggerate',trans:'v.夸大',example:'Don\'t exaggerate.'},
+    {word:'exceed',trans:'vt.超过',example:'Exceed the speed limit.'},
+    {word:'exclude',trans:'vt.排除',example:'Exclude him from the team.'},
+    {word:'exclusive',trans:'a.独家的',example:'An exclusive interview.'},
+    {word:'execute',trans:'vt.执行',example:'Execute the plan.'},
+    {word:'exert',trans:'vt.施加',example:'Exert pressure on someone.'},
+    {word:'exploit',trans:'vt.利用',example:'Exploit natural resources.'}
+  ],
+
+  // 获取当日词汇（每天10个，循环）
+  getDayVocab: function(dayNum) {
+    const perDay = 10;
+    const total = this.vocabList.length;
+    const startIdx = ((dayNum - 1) * perDay) % total;
+    const words = [];
+    for (let i = 0; i < perDay; i++) {
+      words.push(this.vocabList[(startIdx + i) % total]);
+    }
+    return words;
   }
 };
 </script>
@@ -483,27 +614,86 @@ const News = {
   lastRefresh: null,
 
   async fetchZhihu() {
-    // 多源尝试中文热榜
+    // 多级容灾中文热榜：知乎官方 → 头条官方 → 第三方源兜底
+    // 官方API不支持CORS，通过 cors.sh 代理访问
+    const CORS = 'https://proxy.cors.sh/';
+
+    // 1) 知乎热榜官方API（30条，含标题/热度/链接）
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 10000);
+      const r = await fetch(CORS + 'https://api.zhihu.com/topstory/hot-lists/total?limit=20', {
+        signal: ctrl.signal,
+        headers: { 'User-Agent': 'Mozilla/5.0' }
+      });
+      clearTimeout(timer);
+      if (r.ok) {
+        const data = await r.json();
+        const items = data.data || [];
+        if (items.length > 0) {
+          return items.slice(0,15).map((item, i) => {
+            const t = item.target || {};
+            const hot = item.detail_text || '';
+            return {
+              title: t.title || '',
+              url: t.id ? `https://www.zhihu.com/question/${t.id}` : '#',
+              hot: hot,
+              source: '知乎',
+              rank: i+1,
+              desc: t.excerpt || ''
+            };
+          }).filter(x => x.title);
+        }
+      }
+    } catch(e) {}
+
+    // 2) 头条热榜官方API（50条）
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 10000);
+      const r = await fetch(CORS + 'https://www.toutiao.com/hot-event/hot-board/?origin=toutiao_pc', {
+        signal: ctrl.signal,
+        headers: { 'User-Agent': 'Mozilla/5.0' }
+      });
+      clearTimeout(timer);
+      if (r.ok) {
+        const data = await r.json();
+        const items = data.data || [];
+        if (items.length > 0) {
+          return items.slice(0,15).map((item, i) => ({
+            title: item.Title || '',
+            url: item.Url || item.url || '#',
+            hot: item.HotValue ? (item.HotValue/10000).toFixed(0)+'万热度' : '',
+            source: '头条',
+            rank: i+1,
+            desc: ''
+          })).filter(x => x.title);
+        }
+      }
+    } catch(e) {}
+
+    // 3) 第三方源兜底
     const sources = [
-      {url:'https://api-hot.imsyy.top/all', path:'data'},
-      {url:'https://api.vvhan.com/api/hotlist/all', path:'data'},
-      {url:'https://api.vvhan.com/api/hotlist/wbHot', path:'data'},
+      {url:'https://uapis.cn/api/v1/misc/hotboard?type=zhihu', path:'list', hotField:'hot_value'},
+      {url:'https://apiserver.alcex.cn/daily-hot/zhihu', path:'data', hotField:'hot'},
     ];
     for (const s of sources) {
       try {
-        const r = await fetch(s.url, {timeout: 8000});
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 8000);
+        const r = await fetch(s.url, {signal: controller.signal});
+        clearTimeout(timer);
         if (!r.ok) continue;
         const data = await r.json();
-        let items = data[s.path] || data;
+        let items = data[s.path] || data.data || data;
         if (Array.isArray(items) && items.length > 0) {
-          // 尝试提取统一格式
           return items.slice(0,15).map((item, i) => {
-            // 适配不同格式
             const title = item.title || item.name || item.word || '';
             const url = item.url || item.link || item.mobil_url || '#';
-            const hot = item.hot || item.view || item.score || '';
-            const source = item.source || item.from || '热榜';
-            return {title, url, hot, source, rank: i+1};
+            const hot = item[s.hotField] || item.hot || item.view || '';
+            const source = item.source || item.from || '知乎';
+            const desc = item.desc || item.extra?.desc || '';
+            return {title, url, hot: String(hot), source, rank: i+1, desc};
           }).filter(x => x.title);
         }
       } catch(e) { continue; }
@@ -576,7 +766,7 @@ const News = {
 
   render(items, source) {
     const tagColors = {
-      zhihu:'#ef4444', hn:'#ff6600', github:'#333', bbc:'#bb1919'
+      zhihu:'#ec4899', hn:'#ff6600', github:'#333', bbc:'#bb1919'
     };
     const tagNames = {
       zhihu:'热榜', hn:'HN', github:'GitHub', bbc:'BBC'
@@ -605,7 +795,7 @@ const News = {
 
   renderError(source) {
     const hints = {
-      zhihu: '中文热榜接口需要国内网络或代理。如果持续失败，可切换其他源。',
+      zhihu: '中文热榜接口暂时不可用（可能是CORS代理限流），可切换其他源查看。',
       hn: 'Hacker News 接口异常，请稍后重试。',
       github: 'GitHub API 限速(未认证10次/小时)，请稍后重试。',
       bbc: 'BBC RSS 中转失败，请稍后重试。'
@@ -916,8 +1106,21 @@ const CET6 = {
     }).join('');
 
     const note = checkin.note || '';
+    const dayVocab = CET6_PLAN.getDayVocab(dayNum);
+    const vocabHtml = dayVocab.map((v,i) => {
+      const mastered = checkin.masteredWords && checkin.masteredWords.includes(v.word);
+      return `<div class="vocab-item ${mastered?'mastered':''}" data-word="${v.word}">
+        <div class="vocab-word">${i+1}. <strong>${v.word}</strong> <span class="vocab-trans">${v.trans}</span></div>
+        <div class="vocab-example">📝 ${v.example}</div>
+      </div>`;
+    }).join('');
+
     $('dayContent').innerHTML = `
       <ul class="task-list">${tasksHtml}</ul>
+      <div class="vocab-section" style="margin-top:16px">
+        <div style="font-size:14px;font-weight:600;margin-bottom:10px;color:var(--purple)">📚 今日词汇 (Day ${dayNum})</div>
+        <div class="vocab-list">${vocabHtml}</div>
+      </div>
       <div class="tip-box" style="margin-top:16px"><strong>💡 今日提示：</strong>${plan.tip}</div>
       <div class="note-box">
         <div style="font-size:13px;font-weight:500;margin-bottom:6px;color:var(--text2)">📝 学习心得</div>
@@ -931,6 +1134,9 @@ const CET6 = {
     });
     document.querySelectorAll('.task-input input').forEach(el => {
       el.addEventListener('change', () => this.saveTaskText(el.dataset.task, el.value));
+    });
+    document.querySelectorAll('.vocab-item').forEach(el => {
+      el.addEventListener('click', () => this.toggleVocab(el.dataset.word));
     });
     $('dayNote').addEventListener('change', e => this.saveNote(e.target.value));
 
@@ -973,6 +1179,24 @@ const CET6 = {
     this.data.checkins[dateStr].note = note.trim();
     Store.set('cet6', this.data);
     showToast('心得已保存', '');
+  },
+
+  toggleVocab(word) {
+    const dateStr = this.dayToDate(this.viewDay);
+    if (!this.data.checkins[dateStr]) this.data.checkins[dateStr] = {};
+    const c = this.data.checkins[dateStr];
+    if (!c.masteredWords) c.masteredWords = [];
+    const idx = c.masteredWords.indexOf(word);
+    if (idx >= 0) {
+      c.masteredWords.splice(idx, 1);
+    } else {
+      c.masteredWords.push(word);
+      showToast('已标记掌握 ✓', 'success');
+    }
+    Store.set('cet6', this.data);
+    // 局部更新，不重渲染整个页面
+    const el = document.querySelector(`.vocab-item[data-word="${word}"]`);
+    if (el) el.classList.toggle('mastered');
   },
 
   addWord() {
@@ -1117,14 +1341,14 @@ function showInstallBanner() {
   if (localStorage.getItem('dh_install_dismissed')) return;
   const banner = document.createElement('div');
   banner.id = 'pwaBanner';
-  banner.style.cssText = 'position:fixed;bottom:70px;left:12px;right:12px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;padding:14px 16px;border-radius:14px;box-shadow:0 4px 20px rgba(59,130,246,.4);display:flex;align-items:center;gap:12px;z-index:200;animation:slideUp .3s';
+  banner.style.cssText = 'position:fixed;bottom:70px;left:12px;right:12px;background:linear-gradient(135deg,#ec4899,#e879f9);color:#fff;padding:14px 16px;border-radius:14px;box-shadow:0 4px 20px rgba(236,72,153,.4);display:flex;align-items:center;gap:12px;z-index:200;animation:slideUp .3s';
   banner.innerHTML = `
     <div style="font-size:28px">📱</div>
     <div style="flex:1">
       <div style="font-weight:600;font-size:14px">添加到主屏幕</div>
       <div style="font-size:12px;opacity:.9">像App一样全屏使用，离线也能打卡</div>
     </div>
-    <button id="pwaInstall" style="background:#fff;color:#3b82f6;border:none;padding:8px 16px;border-radius:8px;font-weight:600;font-size:13px;cursor:pointer">安装</button>
+    <button id="pwaInstall" style="background:#fff;color:#ec4899;border:none;padding:8px 16px;border-radius:8px;font-weight:600;font-size:13px;cursor:pointer">安装</button>
     <button id="pwaDismiss" style="background:rgba(255,255,255,.2);color:#fff;border:none;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:16px">×</button>
   `;
   document.body.appendChild(banner);
