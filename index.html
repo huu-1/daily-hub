@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#3b82f6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Daily Hub">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/favicon-32.png">
+<title>个人工作台 · Daily Hub</title>
+<style>
+:root{
+  --blue:#3b82f6;--green:#10b981;--purple:#8b5cf6;--pink:#ec4899;--red:#ef4444;
+  --bg:#f0f2f5;--card:#fff;--text:#1f2937;--text2:#6b7280;--border:#e5e7eb;
+  --radius:14px;--shadow:0 1px 3px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.04);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh;padding-bottom:70px}
+a{color:inherit;text-decoration:none}
+
+/* Header */
+header{background:var(--card);border-bottom:1px solid var(--border);padding:14px 24px;position:sticky;top:0;z-index:100;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.header-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px}
+.logo span{background:linear-gradient(135deg,var(--blue),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.date-display{font-size:13px;color:var(--text2);margin-left:auto}
+nav{display:flex;gap:6px;background:var(--bg);padding:4px;border-radius:10px}
+nav button{border:none;background:transparent;padding:8px 18px;border-radius:7px;font-size:14px;font-weight:500;cursor:pointer;color:var(--text2);transition:all .2s}
+nav button.active{background:var(--card);color:var(--text);box-shadow:var(--shadow)}
+nav button:hover:not(.active){color:var(--text)}
+
+/* Main */
+main{max-width:1200px;margin:0 auto;padding:24px}
+.tab-content{display:none}
+.tab-content.active{display:block;animation:fadeIn .3s}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* Cards */
+.card{background:var(--card);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin-bottom:20px}
+.card-title{font-size:16px;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.card-title .icon{font-size:20px}
+
+/* News */
+.news-tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.news-tab{padding:6px 14px;border-radius:20px;font-size:13px;font-weight:500;cursor:pointer;background:var(--bg);color:var(--text2);border:1px solid transparent;transition:all .2s}
+.news-tab.active{background:var(--blue);color:#fff}
+.news-tab:hover:not(.active){border-color:var(--blue);color:var(--blue)}
+.news-list{list-style:none}
+.news-item{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);transition:padding .2s}
+.news-item:last-child{border-bottom:none}
+.news-item:hover{padding-left:6px}
+.news-rank{flex-shrink:0;width:24px;height:24px;border-radius:6px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--text2)}
+.news-item:nth-child(1) .news-rank{background:#fef3c7;color:#d97706}
+.news-item:nth-child(2) .news-rank{background:#e0e7ff;color:#4f46e5}
+.news-item:nth-child(3) .news-rank{background:#fee2e2;color:#dc2626}
+.news-body{flex:1;min-width:0}
+.news-title{font-size:14px;font-weight:500;line-height:1.5;color:var(--text);display:block}
+.news-title:hover{color:var(--blue)}
+.news-meta{font-size:12px;color:var(--text2);margin-top:4px;display:flex;gap:12px;flex-wrap:wrap}
+.news-tag{padding:1px 7px;border-radius:4px;font-size:11px;font-weight:600}
+.news-refresh{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.refresh-btn{background:var(--blue);color:#fff;border:none;padding:6px 14px;border-radius:8px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:4px}
+.refresh-btn:hover{opacity:.9}
+.refresh-btn:disabled{opacity:.5;cursor:not-allowed}
+.refresh-info{font-size:12px;color:var(--text2)}
+.news-error{padding:30px;text-align:center;color:var(--text2);font-size:13px}
+.news-error code{background:var(--bg);padding:2px 8px;border-radius:4px;font-size:12px;color:var(--red)}
+.loading{padding:40px;text-align:center;color:var(--text2)}
+.spinner{display:inline-block;width:24px;height:24px;border:3px solid var(--border);border-top-color:var(--blue);border-radius:50%;animation:spin .7s linear infinite;margin-bottom:8px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Exercise */
+.exercise-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:768px){.exercise-grid{grid-template-columns:1fr}}
+.form-group{margin-bottom:12px}
+.form-group label{display:block;font-size:13px;font-weight:500;margin-bottom:4px;color:var(--text2)}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-size:14px;font-family:inherit;background:var(--card)}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(16,185,129,.1)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn-primary{background:var(--green);color:#fff;border:none;padding:10px 20px;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;width:100%}
+.btn-primary:hover{opacity:.9}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.stat-card{background:var(--bg);border-radius:10px;padding:14px;text-align:center}
+.stat-value{font-size:24px;font-weight:700;color:var(--green)}
+.stat-label{font-size:12px;color:var(--text2);margin-top:2px}
+.week-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:16px}
+.cal-day{aspect-ratio:1;border-radius:8px;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;color:var(--text2);position:relative;min-height:60px}
+.cal-day.today{border:2px solid var(--green)}
+.cal-day.has-exercise{background:rgba(16,185,129,.15)}
+.cal-day.intensity-high{background:rgba(16,185,129,.4)}
+.cal-day .cal-date{font-size:13px;font-weight:600;color:var(--text)}
+.cal-day .cal-min{font-size:10px;color:var(--green);font-weight:600}
+.history-list{max-height:300px;overflow-y:auto}
+.history-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px}
+.history-item .h-type{padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#fff}
+.history-item .h-date{color:var(--text2);font-size:12px;margin-left:auto}
+.history-item .h-del{color:var(--red);cursor:pointer;font-size:16px;opacity:.5}
+.history-item .h-del:hover{opacity:1}
+
+/* CET6 */
+.cet6-header{background:linear-gradient(135deg,#8b5cf6,#ec4899);color:#fff;border-radius:var(--radius);padding:24px;margin-bottom:20px}
+.cet6-header h2{font-size:22px;margin-bottom:4px}
+.cet6-header .sub{font-size:13px;opacity:.85}
+.cet6-progress-bar{height:8px;background:rgba(255,255,255,.25);border-radius:4px;margin-top:14px;overflow:hidden}
+.cet6-progress-fill{height:100%;background:#fff;border-radius:4px;transition:width .5s}
+.cet6-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.cet6-stat{text-align:center}
+.cet6-stat .v{font-size:22px;font-weight:700}
+.cet6-stat .l{font-size:11px;opacity:.8}
+.phase-strip{display:flex;gap:4px;margin-bottom:20px}
+.phase-strip .phase{flex:1;padding:10px 8px;border-radius:8px;text-align:center;font-size:12px;color:var(--text2);background:var(--bg);cursor:pointer;transition:all .2s}
+.phase-strip .phase.active{color:#fff;font-weight:600}
+.phase-strip .phase .phase-name{font-size:13px;font-weight:600}
+.phase-strip .phase .phase-range{font-size:10px;margin-top:2px}
+.phase-strip .phase.completed{opacity:.6}
+.day-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.day-nav button{background:var(--bg);border:none;width:36px;height:36px;border-radius:8px;font-size:16px;cursor:pointer}
+.day-nav button:hover{background:var(--border)}
+.day-label{font-size:16px;font-weight:600}
+.day-label .phase-tag{font-size:12px;padding:2px 10px;border-radius:12px;margin-left:8px}
+.task-list{list-style:none}
+.task-item{display:flex;align-items:flex-start;gap:12px;padding:14px;background:var(--bg);border-radius:10px;margin-bottom:8px;transition:all .2s}
+.task-item.done{background:rgba(16,185,129,.1)}
+.task-check{flex-shrink:0;width:22px;height:22px;border-radius:6px;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;margin-top:1px}
+.task-check.done{background:var(--green);border-color:var(--green);color:#fff}
+.task-info{flex:1}
+.task-label{font-size:14px;font-weight:500}
+.task-detail{font-size:12px;color:var(--text2);margin-top:2px}
+.task-input{margin-top:8px}
+.task-input input{padding:6px 10px;border:1px solid var(--border);border-radius:6px;font-size:13px;width:100%}
+.task-input input:focus{outline:none;border-color:var(--purple)}
+.tip-box{background:rgba(139,92,246,.08);border-left:3px solid var(--purple);padding:12px 14px;border-radius:0 8px 8px 0;font-size:13px;color:var(--text)}
+.tip-box strong{color:var(--purple)}
+.note-box{margin-top:16px}
+.note-box textarea{width:100%;min-height:60px;padding:10px;border:1px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;resize:vertical}
+.note-box textarea:focus{outline:none;border-color:var(--purple)}
+.word-section{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:768px){.word-section{grid-template-columns:1fr}}
+.word-input-row{display:flex;gap:8px;margin-bottom:12px}
+.word-input-row input{flex:1;padding:8px 12px;border:1px solid var(--border);border-radius:8px;font-size:13px}
+.word-input-row input:focus{outline:none;border-color:var(--purple)}
+.word-input-row button{padding:8px 16px;background:var(--purple);color:#fff;border:none;border-radius:8px;font-size:13px;cursor:pointer}
+.word-list{max-height:200px;overflow-y:auto}
+.word-tag{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;background:rgba(139,92,246,.12);border-radius:6px;font-size:13px;margin:3px}
+.word-tag .remove{cursor:pointer;color:var(--red);opacity:.6;font-size:14px}
+.word-tag .remove:hover{opacity:1}
+.cet6-cal{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:12px}
+@media(max-width:600px){.cet6-cal{grid-template-columns:repeat(7,1fr)}}
+.cal-cell{aspect-ratio:1;border-radius:6px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--text2);cursor:pointer;transition:all .15s;position:relative}
+.cal-cell.checked{background:var(--purple);color:#fff;font-weight:600}
+.cal-cell.today{border:2px solid var(--pink)}
+.cal-cell:hover{transform:scale(1.1);z-index:5}
+
+/* Bottom bar */
+.bottom-bar{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--border);padding:10px 24px;display:flex;align-items:center;justify-content:center;gap:30px;font-size:13px;z-index:100;max-width:100%}
+.bb-item{display:flex;align-items:center;gap:6px}
+.bb-item .dot{width:8px;height:8px;border-radius:50%}
+.bb-item .dot.green{background:var(--green)}
+.bb-item .dot.purple{background:var(--purple)}
+.bb-item .dot.gray{background:var(--border)}
+.bb-item strong{font-weight:600}
+
+/* Toast */
+.toast{position:fixed;top:80px;right:24px;background:#1f2937;color:#fff;padding:12px 20px;border-radius:10px;font-size:14px;z-index:200;opacity:0;transform:translateX(100px);transition:all .3s}
+.toast.show{opacity:1;transform:none}
+.toast.success{background:var(--green)}
+.toast.error{background:var(--red)}
+
+/* Modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;z-index:300;display:none}
+.modal-overlay.show{display:flex}
+.modal{background:var(--card);border-radius:var(--radius);padding:28px;max-width:420px;width:90%}
+.modal h3{margin-bottom:12px}
+.modal p{font-size:14px;color:var(--text2);margin-bottom:16px}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end}
+.modal-actions button{padding:8px 18px;border-radius:8px;border:none;font-size:14px;cursor:pointer}
+.btn-confirm{background:var(--purple);color:#fff}
+.btn-cancel{background:var(--bg);color:var(--text2)}
+
+.empty{text-align:center;padding:30px;color:var(--text2);font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">📊 <span>Daily Hub</span></div>
+    <nav>
+      <button class="nav-btn active" data-tab="news">📰 热点</button>
+      <button class="nav-btn" data-tab="exercise">🏃 运动</button>
+      <button class="nav-btn" data-tab="cet6">📖 英语</button>
+    </nav>
+    <div class="date-display" id="dateDisplay"></div>
+  </div>
+</header>
+
+<main>
+  <!-- 新闻模块 -->
+  <div class="tab-content active" id="tab-news">
+    <div class="card">
+      <div class="news-refresh">
+        <div class="card-title" style="margin:0"><span class="icon">📰</span> 每日热点</div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <span class="refresh-info" id="newsRefreshInfo"></span>
+          <button class="refresh-btn" id="refreshNews">🔄 刷新</button>
+        </div>
+      </div>
+      <div class="news-tabs" id="newsTabs">
+        <div class="news-tab active" data-source="zhihu">🔥 中文热榜</div>
+        <div class="news-tab" data-source="hn">💡 Hacker News</div>
+        <div class="news-tab" data-source="github">🐙 GitHub Trending</div>
+        <div class="news-tab" data-source="bbc">🌐 BBC 英文</div>
+      </div>
+      <div id="newsContent">
+        <div class="loading"><div class="spinner"></div><div>加载中...</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 运动模块 -->
+  <div class="tab-content" id="tab-exercise">
+    <div class="exercise-grid">
+      <div>
+        <div class="card">
+          <div class="card-title"><span class="icon">🏃</span> 记录运动</div>
+          <form id="exerciseForm">
+            <div class="form-group">
+              <label>运动类型</label>
+              <select id="exType">
+                <option value="跑步">🏃 跑步</option>
+                <option value="健身">💪 健身</option>
+                <option value="骑行">🚴 骑行</option>
+                <option value="游泳">🏊 游泳</option>
+                <option value="瑜伽">🧘 瑜伽</option>
+                <option value="其他">⚽ 其他</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>时长 (分钟)</label>
+                <input type="number" id="exDuration" min="1" placeholder="30" required>
+              </div>
+              <div class="form-group">
+                <label>距离 (km, 可选)</label>
+                <input type="number" id="exDistance" min="0" step="0.1" placeholder="5.0">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>强度</label>
+              <select id="exIntensity">
+                <option value="轻松">轻松 - 能正常说话</option>
+                <option value="中等" selected>中等 - 微微出汗</option>
+                <option value="高强度">高强度 - 大口喘气</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>备注 (可选)</label>
+              <input type="text" id="exNote" placeholder="今天状态不错">
+            </div>
+            <button type="submit" class="btn-primary">✓ 保存记录</button>
+          </form>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="card-title"><span class="icon">📊</span> 今日概览</div>
+          <div class="stat-grid">
+            <div class="stat-card"><div class="stat-value" id="todayDuration">0</div><div class="stat-label">分钟</div></div>
+            <div class="stat-card"><div class="stat-value" id="todayCalories">0</div><div class="stat-label">千卡</div></div>
+            <div class="stat-card"><div class="stat-value" id="todayCount">0</div><div class="stat-label">次运动</div></div>
+          </div>
+          <div style="font-size:13px;font-weight:500;color:var(--text2);margin-bottom:8px">本周</div>
+          <div class="week-cal" id="weekCal"></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="icon">📋</span> 历史记录</div>
+          <div class="history-list" id="historyList">
+            <div class="empty">还没有运动记录，开始第一次吧！</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 英语六级模块 -->
+  <div class="tab-content" id="tab-cet6">
+    <div class="cet6-header" id="cet6Header">
+      <h2>📖 英语六级 · 60天打卡计划</h2>
+      <div class="sub" id="cet6Sub">点击下方"开始计划"按钮，开启你的备考之旅</div>
+      <div class="cet6-progress-bar"><div class="cet6-progress-fill" id="cet6Progress" style="width:0%"></div></div>
+      <div class="cet6-stats" id="cet6Stats">
+        <div class="cet6-stat"><div class="v" id="statDay">-</div><div class="l">当前天数</div></div>
+        <div class="cet6-stat"><div class="v" id="statChecked">0</div><div class="l">已打卡</div></div>
+        <div class="cet6-stat"><div class="v" id="statStreak">0</div><div class="l">连续打卡</div></div>
+        <div class="cet6-stat"><div class="v" id="statComplete">0%</div><div class="l">完成率</div></div>
+      </div>
+    </div>
+
+    <div class="phase-strip" id="phaseStrip"></div>
+
+    <div class="card">
+      <div class="day-nav">
+        <button id="prevDay">‹</button>
+        <div class="day-label" id="dayLabel">Day 1</div>
+        <button id="nextDay">›</button>
+      </div>
+      <div id="dayContent">
+        <div class="empty">点击"开始计划"按钮开始你的60天备考之旅</div>
+      </div>
+      <div style="text-align:center;margin-top:16px">
+        <button class="btn-primary" id="startPlanBtn" style="background:var(--purple);max-width:200px;margin:0 auto">🚀 开始计划</button>
+      </div>
+    </div>
+
+    <div class="word-section">
+      <div class="card">
+        <div class="card-title"><span class="icon">📝</span> 生词本</div>
+        <div class="word-input-row">
+          <input type="text" id="wordInput" placeholder="输入生词，回车添加">
+          <button id="addWordBtn">添加</button>
+        </div>
+        <div class="word-list" id="wordList"><div class="empty">还没有添加生词</div></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="icon">❌</span> 错题本</div>
+        <div class="word-input-row">
+          <input type="text" id="wrongInput" placeholder="记录错题知识点，回车添加">
+          <button id="addWrongBtn">添加</button>
+        </div>
+        <div class="word-list" id="wrongList"><div class="empty">还没有错题记录</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">📅</span> 60天打卡日历</div>
+      <div class="cet6-cal" id="cet6Cal"></div>
+    </div>
+  </div>
+</main>
+
+<div class="bottom-bar">
+  <div class="bb-item"><span class="dot gray" id="bbExerciseDot"></span> 运动: <strong id="bbExercise">未记录</strong></div>
+  <div class="bb-item"><span class="dot gray" id="bbCet6Dot"></span> 英语: <strong id="bbCet6">未打卡</strong></div>
+  <div class="bb-item"><span class="dot green"></span> <strong id="bbStreak">连续 0 天</strong></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <h3 id="modalTitle"></h3>
+    <p id="modalBody"></p>
+    <div class="modal-actions">
+      <button class="btn-cancel" id="modalCancel">取消</button>
+      <button class="btn-confirm" id="modalConfirm">确定</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/**
+ * 英语六级 60天打卡计划
+ * 分4阶段：基础夯实(1-15) → 强化训练(16-35) → 突破提升(36-50) → 冲刺模考(51-60)
+ * 适用于已过四级、词汇量3000-4000的中等水平考生，每日1.5-2小时
+ */
+window.CET6_PLAN = {
+  startDate: null,
+  totalDays: 60,
+  phases: [
+    {id:1,name:'基础夯实',nameEn:'Foundation',dayRange:[1,15],color:'#3b82f6',icon:'📚',focus:'词汇积累 + 听力入门 + 阅读基础',description:'本阶段重点攻克核心词汇，培养每日听力习惯，熟悉六级阅读题型。不求快，求扎实。',dailyGoals:{vocab:50,listening:30,reading:1,translation:false,writing:false,mock:false,review:true}},
+    {id:2,name:'强化训练',nameEn:'Intensive',dayRange:[16,35],color:'#8b5cf6',icon:'💪',focus:'真题精练 + 听力强化 + 翻译入门',description:'开始系统刷近5年真题，重点训练听力Section A/B和段落翻译。错题必须复盘归因。',dailyGoals:{vocab:40,listening:40,reading:2,translation:true,writing:false,mock:false,review:true}},
+    {id:3,name:'突破提升',nameEn:'Breakthrough',dayRange:[36,50],color:'#ec4899',icon:'✍️',focus:'写作训练 + 翻译强化 + 错题复盘',description:'每周写2篇作文(交替议论/应用文)，翻译每日1段，重点攻克写作模板和高分句型。',dailyGoals:{vocab:30,listening:30,reading:1,translation:true,writing:true,mock:false,review:true}},
+    {id:4,name:'冲刺模考',nameEn:'Sprint',dayRange:[51,60],color:'#ef4444',icon:'🎯',focus:'全真模考 + 薄弱项强化 + 考前调整',description:'隔日一套完整模考(严格计时130分钟)，非模考日针对薄弱项专项突破。调整作息至考试时段。',dailyGoals:{vocab:20,listening:30,reading:1,translation:true,writing:true,mock:'alternate',review:true}}
+  ],
+  getDayPlan: function(dayNum) {
+    const phase = this.phases.find(p => dayNum >= p.dayRange[0] && dayNum <= p.dayRange[1]);
+    if (!phase) return null;
+    const plan = {day:dayNum, phase:phase, tasks:[]};
+    const g = phase.dailyGoals;
+    if (g.vocab) { plan.tasks.push({id:'vocab',label:'词汇背诵',detail:g.vocab+'个新词 + 复习昨日词汇',type:'check',target:g.vocab}); }
+    if (g.listening) {
+      let d='';
+      if(dayNum<=15)d=g.listening+'分钟 VOA慢速/BBC 6min English';
+      else if(dayNum<=35)d=g.listening+'分钟 六级真题听力(Section A/B)';
+      else if(dayNum<=50)d=g.listening+'分钟 真题听力+精听跟读';
+      else d=g.listening+'分钟 模考听力复盘';
+      plan.tasks.push({id:'listening',label:'听力训练',detail:d,type:'text'});
+    }
+    if (g.reading) {
+      let d='';
+      if(dayNum<=15)d=g.reading+'篇 精读(查生词+分析长难句)';
+      else if(dayNum<=35)d=g.reading+'篇 真题阅读(计时15min/篇)';
+      else if(dayNum<=50)d=g.reading+'篇 真题阅读+错题分析';
+      else d=g.reading+'篇 模考阅读复盘';
+      plan.tasks.push({id:'reading',label:'阅读理解',detail:d,type:'text'});
+    }
+    if (g.translation) {
+      let d='';
+      if(dayNum<=35)d='1段 段落翻译(中国文化/经济话题)';
+      else if(dayNum<=50)d='1段 真题翻译+对照范文修改';
+      else d='1段 翻译高频句型回顾';
+      plan.tasks.push({id:'translation',label:'翻译练习',detail:d,type:'check'});
+    }
+    if (g.writing) {
+      let d = dayNum<=50 ? '1篇作文(议论文/应用文交替) + 背诵1个高分模板' : '1篇作文(限时30min)';
+      plan.tasks.push({id:'writing',label:'写作练习',detail:d,type:'check'});
+    }
+    if (g.mock === 'alternate') {
+      if (dayNum % 2 === 1) { plan.tasks.push({id:'mock',label:'全真模考',detail:'完整一套真题(130min严格计时) + 记录得分',type:'score'}); }
+      else { plan.tasks.push({id:'mock',label:'薄弱项强化',detail:'针对上次模考薄弱项专项训练',type:'text'}); }
+    }
+    if (g.review) { plan.tasks.push({id:'review',label:'复习回顾',detail:'回顾本周错题+生词本',type:'check'}); }
+    plan.tip = this.getDailyTip(dayNum);
+    return plan;
+  },
+  getDailyTip: function(dayNum) {
+    const tips=['听力精听比泛听更有效，尝试逐句听写。','背单词要结合例句，孤立记忆遗忘率高达80%。','阅读先看题目再读文章，带着问题找答案更快。','翻译注意中英文语序差异，先抓主干再补修饰。','写作多用连接词：however, furthermore, nevertheless。','错题本比题海战术重要10倍，弄懂一题胜做十题。','听力选项先快速扫读，预判可能考查的内容方向。','词汇要多次重复记忆：当天复习+次日复习+第7天再复习。','阅读长难句先找主谓宾，定状补后续分析。','写作开头要亮明观点，结尾要呼应升华。','翻译遇到不会的词，用简单同义表达替代，别留空。','听力数字题注意十几(-teen)和几十(-ty)的发音区别。','阅读推断题答案一定基于原文，切忌主观臆断。','每日学习后花5分钟回顾，记忆留存率提升50%。','睡前背单词效果佳，大脑睡眠中会自动整理记忆。'];
+    return tips[(dayNum-1)%tips.length];
+  }
+};
+</script>
+<script>
+// ============ 工具函数 ============
+const $ = id => document.getElementById(id);
+const todayStr = () => new Date().toISOString().slice(0,10);
+const fmtDate = d => {const dt=new Date(d);return `${dt.getMonth()+1}月${dt.getDate()}日`};
+function showToast(msg, type='') {
+  const t = $('toast');
+  t.textContent = msg;
+  t.className = 'toast show ' + type;
+  setTimeout(()=>t.className='toast '+type, 2200);
+}
+function modalConfirm(title, body) {
+  return new Promise(resolve => {
+    $('modalTitle').textContent = title;
+    $('modalBody').textContent = body;
+    $('modal').classList.add('show');
+    const yes = () => {cleanup();resolve(true)};
+    const no = () => {cleanup();resolve(false)};
+    const cleanup = () => {
+      $('modal').classList.remove('show');
+      $('modalConfirm').removeEventListener('click',yes);
+      $('modalCancel').removeEventListener('click',no);
+    };
+    $('modalConfirm').addEventListener('click',yes);
+    $('modalCancel').addEventListener('click',no);
+  });
+}
+
+// ============ 数据存储 ============
+const Store = {
+  get(key, def) {
+    try { const v = localStorage.getItem('dh_'+key); return v ? JSON.parse(v) : def; }
+    catch { return def; }
+  },
+  set(key, val) { localStorage.setItem('dh_'+key, JSON.stringify(val)); }
+};
+
+// ============ 日期显示 ============
+function updateDateDisplay() {
+  const now = new Date();
+  const week = ['日','一','二','三','四','五','六'][now.getDay()];
+  $('dateDisplay').textContent = `${now.getFullYear()}年${now.getMonth()+1}月${now.getDate()}日 周${week}`;
+}
+
+// ============ Tab 切换 ============
+document.querySelectorAll('.nav-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+    btn.classList.add('active');
+    $('tab-'+btn.dataset.tab).classList.add('active');
+  });
+});
+
+// ============ 新闻模块 ============
+const News = {
+  currentSource: 'zhihu',
+  lastRefresh: null,
+
+  async fetchZhihu() {
+    // 多源尝试中文热榜
+    const sources = [
+      {url:'https://api-hot.imsyy.top/all', path:'data'},
+      {url:'https://api.vvhan.com/api/hotlist/all', path:'data'},
+      {url:'https://api.vvhan.com/api/hotlist/wbHot', path:'data'},
+    ];
+    for (const s of sources) {
+      try {
+        const r = await fetch(s.url, {timeout: 8000});
+        if (!r.ok) continue;
+        const data = await r.json();
+        let items = data[s.path] || data;
+        if (Array.isArray(items) && items.length > 0) {
+          // 尝试提取统一格式
+          return items.slice(0,15).map((item, i) => {
+            // 适配不同格式
+            const title = item.title || item.name || item.word || '';
+            const url = item.url || item.link || item.mobil_url || '#';
+            const hot = item.hot || item.view || item.score || '';
+            const source = item.source || item.from || '热榜';
+            return {title, url, hot, source, rank: i+1};
+          }).filter(x => x.title);
+        }
+      } catch(e) { continue; }
+    }
+    throw new Error('all_sources_failed');
+  },
+
+  async fetchHN() {
+    const r = await fetch('https://hacker-news.firebaseio.com/v0/topstories.json');
+    const ids = (await r.json()).slice(0,12);
+    const items = await Promise.all(ids.map(id =>
+      fetch(`https://hacker-news.firebaseio.com/v0/item/${id}.json`).then(r=>r.json())
+    ));
+    return items.map((item,i)=>({
+      title: item.title,
+      url: item.url || `https://news.ycombinator.com/item?id=${item.id}`,
+      hot: item.score + ' 分',
+      source: item.by ? '@'+item.by : 'HN',
+      rank: i+1
+    }));
+  },
+
+  async fetchGitHub() {
+    const since = 'daily';
+    const r = await fetch(`https://api.github.com/search/repositories?q=stars:>100+pushed:>2026-07-01&sort=stars&order=desc&per_page=12`);
+    const data = await r.json();
+    return (data.items||[]).map((repo,i)=>({
+      title: repo.full_name,
+      url: repo.html_url,
+      hot: '⭐ ' + (repo.stargazers_count/1000).toFixed(1) + 'k',
+      source: repo.language || 'repo',
+      rank: i+1,
+      desc: repo.description || ''
+    }));
+  },
+
+  async fetchBBC() {
+    // 通过 rss2json 中转 BBC RSS
+    const r = await fetch('https://api.rss2json.com/v1/api.json?rss_url=http://feeds.bbci.co.uk/news/world/rss.xml');
+    const data = await r.json();
+    if (data.status !== 'ok') throw new Error('bbc_failed');
+    return (data.items||[]).slice(0,12).map((item,i)=>({
+      title: item.title,
+      url: item.link,
+      hot: item.pubDate ? item.pubDate.slice(5,16) : '',
+      source: 'BBC',
+      rank: i+1,
+      desc: item.description ? item.description.slice(0,100) : ''
+    }));
+  },
+
+  async load(source) {
+    const content = $('newsContent');
+    content.innerHTML = '<div class="loading"><div class="spinner"></div><div>加载中...</div></div>';
+    try {
+      let items;
+      switch(source) {
+        case 'zhihu': items = await this.fetchZhihu(); break;
+        case 'hn': items = await this.fetchHN(); break;
+        case 'github': items = await this.fetchGitHub(); break;
+        case 'bbc': items = await this.fetchBBC(); break;
+      }
+      this.render(items, source);
+      this.lastRefresh = new Date();
+      this.updateRefreshInfo();
+    } catch(e) {
+      this.renderError(source);
+    }
+  },
+
+  render(items, source) {
+    const tagColors = {
+      zhihu:'#ef4444', hn:'#ff6600', github:'#333', bbc:'#bb1919'
+    };
+    const tagNames = {
+      zhihu:'热榜', hn:'HN', github:'GitHub', bbc:'BBC'
+    };
+    if (!items || items.length === 0) {
+      $('newsContent').innerHTML = '<div class="empty">暂无数据</div>';
+      return;
+    }
+    const html = '<ul class="news-list">' + items.map(item => {
+      const desc = item.desc ? `<div style="font-size:12px;color:var(--text2);margin-top:3px">${item.desc}</div>` : '';
+      return `<li class="news-item">
+        <div class="news-rank">${item.rank}</div>
+        <div class="news-body">
+          <a class="news-title" href="${item.url}" target="_blank" rel="noopener">${item.title}</a>
+          <div class="news-meta">
+            <span class="news-tag" style="background:${tagColors[this.currentSource]}20;color:${tagColors[this.currentSource]}">${tagNames[this.currentSource]}</span>
+            ${item.source ? `<span>📡 ${item.source}</span>` : ''}
+            ${item.hot ? `<span>🔥 ${item.hot}</span>` : ''}
+          </div>
+          ${desc}
+        </div>
+      </li>`;
+    }).join('') + '</ul>';
+    $('newsContent').innerHTML = html;
+  },
+
+  renderError(source) {
+    const hints = {
+      zhihu: '中文热榜接口需要国内网络或代理。如果持续失败，可切换其他源。',
+      hn: 'Hacker News 接口异常，请稍后重试。',
+      github: 'GitHub API 限速(未认证10次/小时)，请稍后重试。',
+      bbc: 'BBC RSS 中转失败，请稍后重试。'
+    };
+    $('newsContent').innerHTML = `<div class="news-error">
+      <div style="font-size:32px;margin-bottom:8px">😕</div>
+      <div>加载失败</div>
+      <div style="margin-top:8px;font-size:12px">${hints[source]||'请稍后重试'}</div>
+    </div>`;
+  },
+
+  updateRefreshInfo() {
+    if (this.lastRefresh) {
+      const t = this.lastRefresh;
+      $('newsRefreshInfo').textContent = `更新于 ${t.getHours().toString().padStart(2,'0')}:${t.getMinutes().toString().padStart(2,'0')}`;
+    }
+  }
+};
+
+document.querySelectorAll('.news-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.news-tab').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+    News.currentSource = tab.dataset.source;
+    News.load(tab.dataset.source);
+  });
+});
+$('refreshNews').addEventListener('click', () => {
+  $('refreshNews').disabled = true;
+  News.load(News.currentSource).finally(()=> $('refreshNews').disabled = false);
+});
+
+// ============ 运动模块 ============
+const Exercise = {
+  records: [],
+
+  init() {
+    this.records = Store.get('exercise', []);
+    $('exerciseForm').addEventListener('submit', e => {
+      e.preventDefault();
+      this.add();
+    });
+    this.render();
+  },
+
+  calcCalories(type, intensity, duration) {
+    const rates = {
+      '跑步': [8,10,12], '健身': [5,6.5,8], '骑行': [7,8.5,10],
+      '游泳': [9,11,13], '瑜伽': [3,4,5], '其他': [5,6.5,8]
+    };
+    const levels = {'轻松':0, '中等':1, '高强度':2};
+    const rate = rates[type] || rates['其他'];
+    const idx = levels[intensity] ?? 1;
+    return Math.round(rate[idx] * duration);
+  },
+
+  add() {
+    const type = $('exType').value;
+    const duration = parseInt($('exDuration').value);
+    const distance = parseFloat($('exDistance').value) || 0;
+    const intensity = $('exIntensity').value;
+    const note = $('exNote').value.trim();
+    if (!duration || duration < 1) { showToast('请输入有效时长', 'error'); return; }
+    const calories = this.calcCalories(type, intensity, duration);
+    this.records.unshift({
+      id: Date.now(), date: todayStr(), type, duration, distance, intensity, note, calories
+    });
+    Store.set('exercise', this.records);
+    $('exerciseForm').reset();
+    $('exIntensity').value = '中等';
+    this.render();
+    showToast('运动记录已保存 💪', 'success');
+    updateBottomBar();
+  },
+
+  remove(id) {
+    this.records = this.records.filter(r => r.id !== id);
+    Store.set('exercise', this.records);
+    this.render();
+    showToast('已删除', '');
+    updateBottomBar();
+  },
+
+  render() {
+    const today = todayStr();
+    const todayRecords = this.records.filter(r => r.date === today);
+    const todayDuration = todayRecords.reduce((s,r)=>s+r.duration, 0);
+    const todayCalories = todayRecords.reduce((s,r)=>s+r.calories, 0);
+
+    $('todayDuration').textContent = todayDuration;
+    $('todayCalories').textContent = todayCalories;
+    $('todayCount').textContent = todayRecords.length;
+
+    // 本周日历
+    const now = new Date();
+    const dayOfWeek = now.getDay() || 7;
+    const monday = new Date(now);
+    monday.setDate(now.getDate() - dayOfWeek + 1);
+    const typeColors = {'跑步':'#10b981','健身':'#8b5cf6','骑行':'#3b82f6','游泳':'#06b6d4','瑜伽':'#ec4899','其他':'#6b7280'};
+    let calHtml = '';
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(monday);
+      d.setDate(monday.getDate() + i);
+      const ds = d.toISOString().slice(0,10);
+      const dayRecords = this.records.filter(r => r.date === ds);
+      const dur = dayRecords.reduce((s,r)=>s+r.duration, 0);
+      const hasHigh = dayRecords.some(r => r.intensity === '高强度');
+      const isToday = ds === today;
+      const dayName = ['一','二','三','四','五','六','日'][i];
+      calHtml += `<div class="cal-day ${isToday?'today':''} ${dur>0?'has-exercise':''} ${hasHigh?'intensity-high':''}">
+        <div class="cal-date">${d.getDate()}</div>
+        <div style="font-size:9px;color:var(--text2)">${dayName}</div>
+        ${dur>0?`<div class="cal-min">${dur}min</div>`:''}
+      </div>`;
+    }
+    $('weekCal').innerHTML = calHtml;
+
+    // 历史
+    if (this.records.length === 0) {
+      $('historyList').innerHTML = '<div class="empty">还没有运动记录，开始第一次吧！</div>';
+    } else {
+      $('historyList').innerHTML = this.records.slice(0,20).map(r => `
+        <div class="history-item">
+          <span class="h-type" style="background:${typeColors[r.type]||'#6b7280'}">${r.type}</span>
+          <span>${r.duration}min · ${r.calories}kcal · ${r.intensity}</span>
+          ${r.note ? `<span style="color:var(--text2);font-size:12px">📝 ${r.note}</span>` : ''}
+          <span class="h-date">${fmtDate(r.date)}</span>
+          <span class="h-del" onclick="Exercise.remove(${r.id})">×</span>
+        </div>
+      `).join('');
+    }
+  }
+};
+
+// ============ 英语六级模块 ============
+const CET6 = {
+  data: null,
+  viewDay: 1,
+
+  init() {
+    this.data = Store.get('cet6', null);
+    this.renderPhaseStrip();
+    this.render();
+
+    $('startPlanBtn').addEventListener('click', () => this.startPlan());
+    $('prevDay').addEventListener('click', () => this.changeDay(-1));
+    $('nextDay').addEventListener('click', () => this.changeDay(1));
+    $('addWordBtn').addEventListener('click', () => this.addWord());
+    $('wordInput').addEventListener('keydown', e => { if(e.key==='Enter') this.addWord(); });
+    $('addWrongBtn').addEventListener('click', () => this.addWrong());
+    $('wrongInput').addEventListener('keydown', e => { if(e.key==='Enter') this.addWrong(); });
+  },
+
+  startPlan() {
+    if (this.data && this.data.startDate) {
+      modalConfirm('重新开始计划？', '当前进度将被清除，确定要重新开始吗？').then(ok => {
+        if (!ok) return;
+        this.actuallyStart();
+      });
+    } else {
+      this.actuallyStart();
+    }
+  },
+
+  actuallyStart() {
+    this.data = {
+      startDate: todayStr(),
+      checkins: {},
+      newWords: [],
+      wrongNotes: []
+    };
+    Store.set('cet6', this.data);
+    this.viewDay = 1;
+    this.render();
+    showToast('计划已启动！开始 Day 1 的学习吧 🚀', 'success');
+    updateBottomBar();
+  },
+
+  currentDay() {
+    if (!this.data || !this.data.startDate) return 0;
+    const start = new Date(this.data.startDate);
+    const today = new Date(todayStr());
+    const diff = Math.floor((today - start) / 86400000) + 1;
+    return Math.max(1, Math.min(60, diff));
+  },
+
+  changeDay(delta) {
+    if (!this.data) return;
+    this.viewDay = Math.max(1, Math.min(60, this.viewDay + delta));
+    this.renderDay();
+  },
+
+  renderPhaseStrip() {
+    const html = CET6_PLAN.phases.map(p => {
+      const isActive = this.data && this.viewDay >= p.dayRange[0] && this.viewDay <= p.dayRange[1];
+      return `<div class="phase ${isActive?'active':''}" style="${isActive?`background:${p.color}`:''}" data-phase="${p.id}">
+        <div class="phase-name">${p.icon} ${p.name}</div>
+        <div class="phase-range">Day ${p.dayRange[0]}-${p.dayRange[1]}</div>
+      </div>`;
+    }).join('');
+    $('phaseStrip').innerHTML = html;
+    document.querySelectorAll('.phase-strip .phase').forEach(el => {
+      el.addEventListener('click', () => {
+        const pid = parseInt(el.dataset.phase);
+        const phase = CET6_PLAN.phases.find(p=>p.id===pid);
+        this.viewDay = phase.dayRange[0];
+        this.renderDay();
+        this.renderPhaseStrip();
+      });
+    });
+  },
+
+  render() {
+    if (!this.data || !this.data.startDate) {
+      $('cet6Progress').style.width = '0%';
+      $('statDay').textContent = '-';
+      $('statChecked').textContent = '0';
+      $('statStreak').textContent = '0';
+      $('statComplete').textContent = '0%';
+      this.renderPhaseStrip();
+      this.renderDay();
+      this.renderWords();
+      this.renderCalendar();
+      return;
+    }
+
+    const cd = this.currentDay();
+    if (this.viewDay > cd) this.viewDay = cd;
+    if (this.viewDay < 1) this.viewDay = 1;
+
+    const checkedDays = Object.keys(this.data.checkins).filter(d => {
+      const c = this.data.checkins[d];
+      return c.vocab || c.listening || c.reading || c.translation || c.writing || c.mock || c.review;
+    }).length;
+
+    const streak = this.calcStreak();
+    const completeRate = Math.round(checkedDays / 60 * 100);
+
+    $('cet6Sub').textContent = `开始于 ${fmtDate(this.data.startDate)} · 当前 Day ${cd} · ${CET6_PLAN.phases.find(p=>cd>=p.dayRange[0]&&cd<=p.dayRange[1]).name}阶段`;
+    $('cet6Progress').style.width = (cd/60*100) + '%';
+    $('statDay').textContent = 'Day ' + cd;
+    $('statChecked').textContent = checkedDays;
+    $('statStreak').textContent = streak + '天';
+    $('statComplete').textContent = completeRate + '%';
+    $('startPlanBtn').textContent = '🔄 重新开始';
+    $('startPlanBtn').style.display = 'none';
+
+    this.renderPhaseStrip();
+    this.renderDay();
+    this.renderWords();
+    this.renderCalendar();
+  },
+
+  calcStreak() {
+    if (!this.data || !this.data.startDate) return 0;
+    const cd = this.currentDay();
+    let streak = 0;
+    for (let d = cd; d >= 1; d--) {
+      const date = this.dayToDate(d);
+      const c = this.data.checkins[date];
+      const hasCheckin = c && (c.vocab || c.listening || c.reading || c.translation || c.writing || c.mock || c.review);
+      if (hasCheckin) streak++;
+      else break;
+    }
+    return streak;
+  },
+
+  dayToDate(dayNum) {
+    const start = new Date(this.data.startDate);
+    start.setDate(start.getDate() + dayNum - 1);
+    return start.toISOString().slice(0,10);
+  },
+
+  renderDay() {
+    if (!this.data || !this.data.startDate) {
+      $('dayLabel').textContent = 'Day 1';
+      $('dayContent').innerHTML = '<div class="empty">点击下方"开始计划"按钮开始你的60天备考之旅</div>';
+      return;
+    }
+    const dayNum = this.viewDay;
+    const plan = CET6_PLAN.getDayPlan(dayNum);
+    if (!plan) return;
+
+    const phase = plan.phase;
+    $('dayLabel').innerHTML = `Day ${dayNum} <span class="phase-tag" style="background:${phase.color}20;color:${phase.color}">${phase.icon} ${phase.name}</span>`;
+
+    const dateStr = this.dayToDate(dayNum);
+    const checkin = this.data.checkins[dateStr] || {};
+    const isToday = dayNum === this.currentDay();
+
+    const tasksHtml = plan.tasks.map(task => {
+      const val = checkin[task.id];
+      const done = val === true || (val && typeof val === 'string' && val.length > 0);
+      let inputHtml = '';
+      if (task.type === 'text') {
+        inputHtml = `<div class="task-input"><input type="text" placeholder="记录完成情况..." data-task="${task.id}" value="${typeof val==='string'?val:''}"></div>`;
+      } else if (task.type === 'score') {
+        inputHtml = `<div class="task-input"><input type="text" placeholder="记录模考分数" data-task="${task.id}" value="${typeof val==='string'?val:''}"></div>`;
+      }
+      return `<div class="task-item ${done?'done':''}">
+        <div class="task-check ${done?'done':''}" data-task="${task.id}">${done?'✓':''}</div>
+        <div class="task-info">
+          <div class="task-label">${task.label}</div>
+          <div class="task-detail">${task.detail}</div>
+          ${inputHtml}
+        </div>
+      </div>`;
+    }).join('');
+
+    const note = checkin.note || '';
+    $('dayContent').innerHTML = `
+      <ul class="task-list">${tasksHtml}</ul>
+      <div class="tip-box" style="margin-top:16px"><strong>💡 今日提示：</strong>${plan.tip}</div>
+      <div class="note-box">
+        <div style="font-size:13px;font-weight:500;margin-bottom:6px;color:var(--text2)">📝 学习心得</div>
+        <textarea id="dayNote" placeholder="记录今天的学习感受、遇到的困难...">${note}</textarea>
+      </div>
+    `;
+
+    // 绑定事件
+    document.querySelectorAll('.task-check').forEach(el => {
+      el.addEventListener('click', () => this.toggleTask(el.dataset.task));
+    });
+    document.querySelectorAll('.task-input input').forEach(el => {
+      el.addEventListener('change', () => this.saveTaskText(el.dataset.task, el.value));
+    });
+    $('dayNote').addEventListener('change', e => this.saveNote(e.target.value));
+
+    if (isToday) {
+      $('startPlanBtn').style.display = 'none';
+    }
+  },
+
+  toggleTask(taskId) {
+    const dateStr = this.dayToDate(this.viewDay);
+    if (!this.data.checkins[dateStr]) this.data.checkins[dateStr] = {};
+    const c = this.data.checkins[dateStr];
+    const current = c[taskId];
+    if (current === true) {
+      c[taskId] = false;
+    } else {
+      c[taskId] = true;
+    }
+    Store.set('cet6', this.data);
+    this.renderDay();
+    this.renderCalendar();
+    this.render();
+    updateBottomBar();
+    if (c[taskId]) showToast('完成一项！继续保持 🔥', 'success');
+  },
+
+  saveTaskText(taskId, val) {
+    const dateStr = this.dayToDate(this.viewDay);
+    if (!this.data.checkins[dateStr]) this.data.checkins[dateStr] = {};
+    this.data.checkins[dateStr][taskId] = val.trim();
+    Store.set('cet6', this.data);
+    this.renderDay();
+    this.render();
+    updateBottomBar();
+  },
+
+  saveNote(note) {
+    const dateStr = this.dayToDate(this.viewDay);
+    if (!this.data.checkins[dateStr]) this.data.checkins[dateStr] = {};
+    this.data.checkins[dateStr].note = note.trim();
+    Store.set('cet6', this.data);
+    showToast('心得已保存', '');
+  },
+
+  addWord() {
+    const input = $('wordInput');
+    const word = input.value.trim();
+    if (!word) return;
+    if (!this.data) this.data = {startDate:todayStr(),checkins:{},newWords:[],wrongNotes:[]};
+    this.data.newWords.unshift({word, date: todayStr()});
+    Store.set('cet6', this.data);
+    input.value = '';
+    this.renderWords();
+    showToast('生词已添加', 'success');
+  },
+
+  removeWord(idx) {
+    this.data.newWords.splice(idx, 1);
+    Store.set('cet6', this.data);
+    this.renderWords();
+  },
+
+  addWrong() {
+    const input = $('wrongInput');
+    const note = input.value.trim();
+    if (!note) return;
+    if (!this.data) this.data = {startDate:todayStr(),checkins:{},newWords:[],wrongNotes:[]};
+    this.data.wrongNotes.unshift({content: note, date: todayStr()});
+    Store.set('cet6', this.data);
+    input.value = '';
+    this.renderWords();
+    showToast('错题已记录', 'success');
+  },
+
+  removeWrong(idx) {
+    this.data.wrongNotes.splice(idx, 1);
+    Store.set('cet6', this.data);
+    this.renderWords();
+  },
+
+  renderWords() {
+    // 生词本
+    if (!this.data || this.data.newWords.length === 0) {
+      $('wordList').innerHTML = '<div class="empty">还没有添加生词</div>';
+    } else {
+      $('wordList').innerHTML = this.data.newWords.map((w, i) =>
+        `<span class="word-tag">${w.word} <span class="remove" onclick="CET6.removeWord(${i})">×</span></span>`
+      ).join('');
+    }
+    // 错题本
+    if (!this.data || this.data.wrongNotes.length === 0) {
+      $('wrongList').innerHTML = '<div class="empty">还没有错题记录</div>';
+    } else {
+      $('wrongList').innerHTML = this.data.wrongNotes.map((w, i) =>
+        `<span class="word-tag" style="background:rgba(239,68,68,.1)">📝 ${w.content} <span class="remove" onclick="CET6.removeWrong(${i})">×</span></span>`
+      ).join('');
+    }
+  },
+
+  renderCalendar() {
+    let html = '';
+    for (let d = 1; d <= 60; d++) {
+      const dateStr = this.data && this.data.startDate ? this.dayToDate(d) : null;
+      const c = dateStr ? this.data.checkins[dateStr] : null;
+      const checked = c && (c.vocab || c.listening || c.reading || c.translation || c.writing || c.mock || c.review);
+      const isToday = this.data && d === this.currentDay();
+      html += `<div class="cal-cell ${checked?'checked':''} ${isToday?'today':''}" data-day="${d}">${d}</div>`;
+    }
+    $('cet6Cal').innerHTML = html;
+    document.querySelectorAll('.cal-cell').forEach(el => {
+      el.addEventListener('click', () => {
+        if (!this.data) return;
+        this.viewDay = parseInt(el.dataset.day);
+        this.renderDay();
+        this.renderPhaseStrip();
+        document.querySelector('#tab-cet6').scrollIntoView({behavior:'smooth',block:'start'});
+      });
+    });
+  }
+};
+
+// ============ 底部状态栏 ============
+function updateBottomBar() {
+  const today = todayStr();
+  // 运动
+  const exRecords = Exercise.records.filter(r => r.date === today);
+  if (exRecords.length > 0) {
+    const dur = exRecords.reduce((s,r)=>s+r.duration, 0);
+    $('bbExerciseDot').className = 'dot green';
+    $('bbExercise').textContent = `${dur}分钟 / ${exRecords.length}次`;
+  } else {
+    $('bbExerciseDot').className = 'dot gray';
+    $('bbExercise').textContent = '未记录';
+  }
+  // 英语
+  if (CET6.data && CET6.data.startDate) {
+    const cd = CET6.currentDay();
+    const todayCheckin = CET6.data.checkins[today] || {};
+    const doneCount = ['vocab','listening','reading','translation','writing','mock','review'].filter(t => todayCheckin[t] === true || (typeof todayCheckin[t]==='string' && todayCheckin[t])).length;
+    if (doneCount > 0) {
+      $('bbCet6Dot').className = 'dot purple';
+      $('bbCet6').textContent = `Day${cd} ${doneCount}/7项`;
+    } else {
+      $('bbCet6Dot').className = 'dot gray';
+      $('bbCet6').textContent = `Day${cd} 待打卡`;
+    }
+    $('bbStreak').textContent = `连续 ${CET6.calcStreak()} 天`;
+  } else {
+    $('bbCet6Dot').className = 'dot gray';
+    $('bbCet6').textContent = '未开始';
+    $('bbStreak').textContent = '连续 0 天';
+  }
+}
+
+// ============ 初始化 ============
+updateDateDisplay();
+Exercise.init();
+CET6.init();
+updateBottomBar();
+News.load('zhihu');
+
+// 每5分钟更新日期显示
+setInterval(updateDateDisplay, 300000);
+
+// ============ PWA: Service Worker 注册 ============
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').then(reg => {
+      console.log('✓ Service Worker 已注册，支持离线使用');
+    }).catch(err => console.log('SW注册失败:', err));
+  });
+}
+
+// ============ PWA: 安装提示 ============
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  showInstallBanner();
+});
+
+function showInstallBanner() {
+  if (!deferredPrompt) return;
+  if (localStorage.getItem('dh_install_dismissed')) return;
+  const banner = document.createElement('div');
+  banner.id = 'pwaBanner';
+  banner.style.cssText = 'position:fixed;bottom:70px;left:12px;right:12px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;padding:14px 16px;border-radius:14px;box-shadow:0 4px 20px rgba(59,130,246,.4);display:flex;align-items:center;gap:12px;z-index:200;animation:slideUp .3s';
+  banner.innerHTML = `
+    <div style="font-size:28px">📱</div>
+    <div style="flex:1">
+      <div style="font-weight:600;font-size:14px">添加到主屏幕</div>
+      <div style="font-size:12px;opacity:.9">像App一样全屏使用，离线也能打卡</div>
+    </div>
+    <button id="pwaInstall" style="background:#fff;color:#3b82f6;border:none;padding:8px 16px;border-radius:8px;font-weight:600;font-size:13px;cursor:pointer">安装</button>
+    <button id="pwaDismiss" style="background:rgba(255,255,255,.2);color:#fff;border:none;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:16px">×</button>
+  `;
+  document.body.appendChild(banner);
+  document.getElementById('pwaInstall').addEventListener('click', async () => {
+    deferredPrompt.prompt();
+    const {outcome} = await deferredPrompt.userChoice;
+    if (outcome === 'accepted') showToast('安装成功！🎉', 'success');
+    deferredPrompt = null;
+    banner.remove();
+  });
+  document.getElementById('pwaDismiss').addEventListener('click', () => {
+    localStorage.setItem('dh_install_dismissed', '1');
+    banner.remove();
+  });
+}
+
+// iOS 检测：显示手动添加指引
+window.addEventListener('DOMContentLoaded', () => {
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+  const isStandalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+  if (isIOS && !isStandalone && !localStorage.getItem('dh_ios_hint_dismissed')) {
+    setTimeout(() => {
+      const hint = document.createElement('div');
+      hint.id = 'iosHint';
+      hint.style.cssText = 'position:fixed;bottom:70px;left:12px;right:12px;background:#1f2937;color:#fff;padding:14px 16px;border-radius:14px;z-index:200;font-size:13px';
+      hint.innerHTML = `
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+          <span style="font-size:22px">📲</span>
+          <strong>添加到主屏幕</strong>
+          <span id="iosDismiss" style="margin-left:auto;cursor:pointer;font-size:18px;opacity:.7">×</span>
+        </div>
+        <div>点击底部 Safari 分享按钮 <span style="font-size:16px">⎋</span>，选择「添加到主屏幕」即可全屏使用</div>
+      `;
+      document.body.appendChild(hint);
+      document.getElementById('iosDismiss').addEventListener('click', () => {
+        localStorage.setItem('dh_ios_hint_dismissed', '1');
+        hint.remove();
+      });
+    }, 3000);
+  }
+});
+</script>
+</body>
+</html>
